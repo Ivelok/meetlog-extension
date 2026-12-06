@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meetlog for Chrome — privacy</title>
+<style>
+  :root { --bg: #fbfaf7; --fg: #1d1c1a; --muted: #6b675f; --rule: #e4e0d8; --accent: #2f5d50; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161615; --fg: #e9e6df; --muted: #a39e94; --rule: #2e2d2a; --accent: #8cc2b0; } }
+  html { background: var(--bg); color: var(--fg); }
+  body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 .25rem; }
+  h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+  p, li { margin: .4rem 0; }
+  ul { padding-left: 1.2rem; }
+  .meta { color: var(--muted); font-size: .9rem; margin: 0 0 2rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
+  a { color: var(--accent); }
+  code { font-size: .92em; }
+</style>
+</head>
+<body>
+
+<h1>meetlog для Chrome — конфиденциальность</h1>
+<p class="meta">Обновлено 6 декабря 2026 · <a href="#en">English below</a></p>
+
+<p>Расширение meetlog передаёт звонки веб-версии Толка (<code>*.ktalk.ru</code>) в приложение meetlog на этом же компьютере. Само расширение ничего не хранит и ничего не отправляет в интернет.</p>
+
+<h2>Что расширение получает</h2>
+<ul>
+  <li>Звук участников звонка, который браузер и так воспроизводит, и звук вашего микрофона, который уходит в звонок.</li>
+  <li>Служебные данные звонка со страницы Толка: имена участников, название комнаты, заголовок страницы, состояние соединения.</li>
+</ul>
+<p>Это происходит только на страницах <code>*.ktalk.ru</code>. Другие сайты расширение не видит.</p>
+
+<h2>Куда это уходит</h2>
+<ul>
+  <li>Только в приложение meetlog на вашем Mac, через встроенный в Chrome механизм native messaging. Если приложение не установлено или не запущено, данные никуда не уходят и пропадают вместе со страницей.</li>
+  <li>Расширение не делает сетевых запросов, не содержит аналитики и рекламы, не загружает код извне и ничего не передаёт разработчику или третьим лицам.</li>
+</ul>
+
+<h2>Что дальше делает приложение</h2>
+<p>meetlog хранит записи и расшифровки локально на вашем Mac; распознавание речи работает на этом же компьютере. Если вы сами подключите в настройках приложения внешнюю модель для резюме, приложение отправит ей текст расшифровки — это ваш выбор и настройка приложения, а не расширения.</p>
+
+<h2>Разрешения</h2>
+<ul>
+  <li><code>nativeMessaging</code> — чтобы связаться с приложением meetlog на компьютере.</li>
+  <li>Скрипты на страницах <code>https://*.ktalk.ru/*</code> — чтобы получать звук и данные звонка.</li>
+</ul>
+
+<h2>Согласие участников</h2>
+<p>Записывая звонок, соблюдайте правила вашей компании и закон: при необходимости предупредите участников.</p>
+
+<h2>Вопросы</h2>
+<p><a href="https://github.com/Ivelok/meetlog-extension/issues">Issues этого репозитория</a>.</p>
+
+<hr>
+
+<h1 id="en">meetlog for Chrome — privacy</h1>
+<p class="meta">Updated December 6, 2026</p>
+
+<p>The meetlog extension hands calls in web Kontur Talk (<code>*.ktalk.ru</code>) to the meetlog app on the same computer. The extension itself stores nothing and sends nothing to the internet.</p>
+
+<h2>What the extension receives</h2>
+<ul>
+  <li>Audio of call participants that the browser already plays, and the audio of your microphone that is sent into the call.</li>
+  <li>Call metadata from the Talk page: participant names, room name, page title, connection state.</li>
+</ul>
+<p>This happens only on <code>*.ktalk.ru</code> pages. The extension does not see any other site.</p>
+
+<h2>Where it goes</h2>
+<ul>
+  <li>Only to the meetlog app on your Mac, through Chrome's built-in native messaging. If the app is not installed or not running, nothing leaves the page and the data is discarded with it.</li>
+  <li>The extension makes no network requests, contains no analytics or ads, loads no remote code, and shares nothing with the developer or any third party.</li>
+</ul>
+
+<h2>What the app does next</h2>
+<p>meetlog keeps recordings and transcripts locally on your Mac; speech recognition runs on the same computer. If you connect an external model for summaries in the app's settings, the app sends it the transcript text — that is your choice and an app setting, not the extension's.</p>
+
+<h2>Permissions</h2>
+<ul>
+  <li><code>nativeMessaging</code> — to talk to the meetlog app on this computer.</li>
+  <li>Content scripts on <code>https://*.ktalk.ru/*</code> — to receive the call's audio and metadata.</li>
+</ul>
+
+<h2>Participants' consent</h2>
+<p>When recording a call, follow your company's rules and the law, and tell participants where required.</p>
+
+<h2>Contact</h2>
+<p><a href="https://github.com/Ivelok/meetlog-extension/issues">This repository's issues</a>.</p>
+
+</body>
+</html>
