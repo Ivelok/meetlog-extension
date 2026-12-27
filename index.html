@@ -22,34 +22,34 @@
 <body>
 
 <h1>meetlog для Chrome — конфиденциальность</h1>
-<p class="meta">Обновлено 6 декабря 2026 · <a href="#en">English below</a></p>
+<p class="meta">Обновлено 27 декабря 2026 · <a href="#en">English below</a></p>
 
-<p>Расширение meetlog передаёт звонки веб-версии Толка (<code>*.ktalk.ru</code>) в приложение meetlog на этом же компьютере. Само расширение ничего не хранит и ничего не отправляет в интернет.</p>
+<p>Расширение meetlog передаёт записи звонков из браузера в приложение meetlog на том же Mac. В веб-версии Толка запись включается автоматически. Доступ к Google Meet и Яндекс Телемосту запрашивается для каждого сервиса отдельно, а запись начинается по нажатию кнопки.</p>
 
-<h2>Что расширение получает</h2>
+<h2>Что получает расширение</h2>
 <ul>
-  <li>Звук участников звонка, который браузер и так воспроизводит, и звук вашего микрофона, который уходит в звонок.</li>
-  <li>Служебные данные звонка со страницы Толка: имена участников, название комнаты, заголовок страницы, состояние соединения.</li>
+  <li>Аудиодорожки участников и звук микрофона, который передаётся в звонок. Если вы включите общий звук вкладки, в запись также попадут другие звуки этой вкладки, например уведомления.</li>
+  <li>Доступные на странице данные звонка, включая имена участников, название комнаты или страницы, сведения о говорящих и состояние соединения.</li>
 </ul>
-<p>Это происходит только на страницах <code>*.ktalk.ru</code>. Другие сайты расширение не видит.</p>
+<p>Доступ к страницам ограничен поддерживаемыми сервисами: <code>*.ktalk.ru</code>, <code>meet.google.com</code>, <code>telemost.yandex.ru</code>, <code>telemost.360.yandex.ru</code> и <code>telemost.yandex.com</code>.</p>
 
-<h2>Куда это уходит</h2>
+<h2>Где хранятся данные и кому они передаются</h2>
+<p>До подтверждения доставки звук и данные встречи могут храниться в локальной очереди IndexedDB в профиле Chrome. Это позволяет продолжить доставку после обрыва соединения или перезапуска фонового процесса. Подтверждённые фрагменты удаляются из очереди. Удаление расширения очищает его локальное хранилище. Готовые записи можно удалять отдельно в приложении meetlog.</p>
+<p>Расширение передаёт эти данные только установленному приложению meetlog на том же компьютере через Chrome Native Messaging. Разработчик не получает записи или данные встреч. В расширении нет рекламы, аналитики и кода, загружаемого извне.</p>
+
+<h2>Что делает приложение на Mac</h2>
+<p>Приложение хранит записи и расшифровки на вашем Mac и распознаёт речь локально. Если вы подключите внешний сервис для резюме, приложение отправит выбранному сервису текст встречи с именами участников и, если настроен, словарь для резюме.</p>
+
+<h2>Разрешения Chrome</h2>
 <ul>
-  <li>Только в приложение meetlog на вашем Mac, через встроенный в Chrome механизм native messaging. Если приложение не установлено или не запущено, данные никуда не уходят и пропадают вместе со страницей.</li>
-  <li>Расширение не делает сетевых запросов, не содержит аналитики и рекламы, не загружает код извне и ничего не передаёт разработчику или третьим лицам.</li>
-</ul>
-
-<h2>Что дальше делает приложение</h2>
-<p>meetlog хранит записи и расшифровки локально на вашем Mac; распознавание речи работает на этом же компьютере. Если вы сами подключите в настройках приложения внешнюю модель для резюме, приложение отправит ей текст расшифровки — это ваш выбор и настройка приложения, а не расширения.</p>
-
-<h2>Разрешения</h2>
-<ul>
-  <li><code>nativeMessaging</code> — чтобы связаться с приложением meetlog на компьютере.</li>
-  <li>Скрипты на страницах <code>https://*.ktalk.ru/*</code> — чтобы получать звук и данные звонка.</li>
+  <li><code>nativeMessaging</code> связывает расширение с приложением meetlog.</li>
+  <li><code>scripting</code> и доступ к поддерживаемым сайтам позволяют запускать скрипты для получения аудио и данных звонка. <code>activeTab</code> даёт доступ к текущей вкладке после открытия расширения.</li>
+  <li><code>storage</code> хранит состояние записи, а <code>alarms</code> запускает периодические попытки доставить очередь.</li>
+  <li>Необязательное <code>tabCapture</code> позволяет записывать общий звук выбранной вкладки. <code>offscreen</code> поддерживает этот аудиопоток после закрытия меню расширения.</li>
 </ul>
 
 <h2>Согласие участников</h2>
-<p>Записывая звонок, соблюдайте правила вашей компании и закон: при необходимости предупредите участников.</p>
+<p>Перед записью соблюдайте применимые правила и предупредите участников, когда это требуется.</p>
 
 <h2>Вопросы</h2>
 <p><a href="https://github.com/Ivelok/meetlog-extension/issues">Issues этого репозитория</a>.</p>
@@ -57,34 +57,34 @@
 <hr>
 
 <h1 id="en">meetlog for Chrome — privacy</h1>
-<p class="meta">Updated December 6, 2026</p>
+<p class="meta">Updated December 27, 2026</p>
 
-<p>The meetlog extension hands calls in web Kontur Talk (<code>*.ktalk.ru</code>) to the meetlog app on the same computer. The extension itself stores nothing and sends nothing to the internet.</p>
+<p>The meetlog extension sends browser meeting recordings to the meetlog app on the same Mac. It records Kontur Talk calls automatically. Google Meet and Yandex Telemost each require site access, and recording starts when you press the record button.</p>
 
 <h2>What the extension receives</h2>
 <ul>
-  <li>Audio of call participants that the browser already plays, and the audio of your microphone that is sent into the call.</li>
-  <li>Call metadata from the Talk page: participant names, room name, page title, connection state.</li>
+  <li>Participant audio tracks and the microphone audio that is sent to the call. If you enable mixed tab audio, other sounds from that tab, such as notifications, are included.</li>
+  <li>Meeting data available on the page, including participant names, room or page titles, information about who is speaking, and connection state.</li>
 </ul>
-<p>This happens only on <code>*.ktalk.ru</code> pages. The extension does not see any other site.</p>
+<p>Page access is limited to supported services: <code>*.ktalk.ru</code>, <code>meet.google.com</code>, <code>telemost.yandex.ru</code>, <code>telemost.360.yandex.ru</code>, and <code>telemost.yandex.com</code>.</p>
 
-<h2>Where it goes</h2>
-<ul>
-  <li>Only to the meetlog app on your Mac, through Chrome's built-in native messaging. If the app is not installed or not running, nothing leaves the page and the data is discarded with it.</li>
-  <li>The extension makes no network requests, contains no analytics or ads, loads no remote code, and shares nothing with the developer or any third party.</li>
-</ul>
+<h2>Where data is stored and shared</h2>
+<p>Audio and meeting data may be queued locally in IndexedDB in your Chrome profile until delivery is confirmed. This lets delivery resume after a connection loss or a service worker restart. Acknowledged fragments are deleted from the queue. Uninstalling the extension clears its local storage. Recordings can be deleted separately in the meetlog app.</p>
+<p>The extension sends this data only to the installed meetlog app on the same computer, through Chrome Native Messaging. The developer does not receive recordings or meeting data. The extension has no ads, analytics, or remotely loaded code.</p>
 
 <h2>What the app does next</h2>
-<p>meetlog keeps recordings and transcripts locally on your Mac; speech recognition runs on the same computer. If you connect an external model for summaries in the app's settings, the app sends it the transcript text — that is your choice and an app setting, not the extension's.</p>
+<p>The Mac app stores recordings and transcripts on your Mac and transcribes speech locally. If you configure an external service to generate summaries, the app sends meeting text with participant names and, if configured, the summary glossary to your selected service.</p>
 
-<h2>Permissions</h2>
+<h2>Chrome permissions</h2>
 <ul>
-  <li><code>nativeMessaging</code> — to talk to the meetlog app on this computer.</li>
-  <li>Content scripts on <code>https://*.ktalk.ru/*</code> — to receive the call's audio and metadata.</li>
+  <li><code>nativeMessaging</code> connects the extension to the meetlog app.</li>
+  <li><code>scripting</code> and access to supported sites allow the packaged scripts to receive audio and meeting data. <code>activeTab</code> gives access to the current tab after you open the extension.</li>
+  <li><code>storage</code> preserves recording state, and <code>alarms</code> schedules retries for queued data.</li>
+  <li>Optional <code>tabCapture</code> records mixed audio from the selected tab. <code>offscreen</code> keeps that stream active after the popup closes.</li>
 </ul>
 
 <h2>Participants' consent</h2>
-<p>When recording a call, follow your company's rules and the law, and tell participants where required.</p>
+<p>Follow applicable recording rules and inform participants where required.</p>
 
 <h2>Contact</h2>
 <p><a href="https://github.com/Ivelok/meetlog-extension/issues">This repository's issues</a>.</p>
